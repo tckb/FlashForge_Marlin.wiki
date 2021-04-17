@@ -28,12 +28,17 @@ $ ./install_marlin.sh dreamer_nx 0.7
 
 ### Flashing any firmware (manually)
 
-For flashing a specific firmware, you can directly use the python script.
+For flashing a specific firmware, download the binary from the [releases page](https://github.com/tckb/FlashForge_Marlin/releases) and use the python script
+
 As it can flash any firmware supported by the printer, you can use this to restore the stock firmware.
 
 ```bash
 $ ./ff_flash_firmware.py /path/to/firmware.bin
 ```
+
+Note for windows users:
+
+You can use the python script to directly flash the firmware. If this is not possible you can follow the instructions here: https://github.com/moonglow/FlashForge_Marlin/issues/16 
 
 ## Restoring to Stock firmware
 
