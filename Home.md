@@ -52,7 +52,7 @@ _If you don't know what you are doing, do not proceed, use one of the per-compil
 
 ****!! IMPORTANT !!****
 
-You can add/change the machine specific configs in `./configs/` and add a `ifndef` for the related configuration in the common configuration file at `./Marlin/Marlin/Configuration(_adv).h` 
+You can add/change the machine specific configs in [./configs/](https://github.com/tckb/FlashForge_Marlin/tree/fork_main/configs) and add a `ifndef` for the related configuration in the common configuration file at [./Marlin/Marlin/Configuration(_adv).h](https://github.com/tckb/FlashForge_Marlin/tree/fork_main/Marlin/Marlin) 
 
 
 ```bash
