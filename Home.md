@@ -36,7 +36,7 @@ As it can flash any firmware supported by the printer, you can use this to resto
 $ ./ff_flash_firmware.py /path/to/firmware.bin
 ```
 
-Note for windows users:
+**Note for windows users:**
 
 You can use the python script to directly flash the firmware. If this is not possible you can follow the instructions here: https://github.com/moonglow/FlashForge_Marlin/issues/16 
 
