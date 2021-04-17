@@ -15,7 +15,7 @@ There's already a handy script which downloads and flashes to the printer automa
 Flashing:
 
 ```bash
-$ ./install_marlin.sh <<machine>> <version>
+$ ./install_marlin.sh <machine> <version>
 
 ...
 
@@ -44,3 +44,28 @@ _This option is currently supported only on macOs_
 ./install_marlin.sh <machine> --restore-ff-firmware
 ```
 
+## Building from source
+
+**!! IMPORTANT !!**
+
+_If you don't know what you are doing, do not proceed, use one of the per-compiled firmware binaries_
+
+****!! IMPORTANT !!****
+
+You can add/change the machine specific configs in `./configs/` and add a `ifndef` for the related configuration in the common configuration file at `./Marlin/Marlin/Configuration(_adv).h` 
+
+
+```bash
+./build_marlin.sh dreamer_nx  #build only, use ./ff_flash_firmware.py to flash this firmware
+
+
+....
+
+./build_marlin.sh dreamer_nx --flash # build and flash to printer directly
+
+```
+
+
+
+
+and compile it as follows - 
