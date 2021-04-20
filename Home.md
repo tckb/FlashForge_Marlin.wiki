@@ -49,6 +49,11 @@ _This option is currently supported only on macOs_
 ./install_marlin.sh <machine> --restore-ff-firmware
 ```
 
+
+**Note:**
+
+If you encounter timeouts, restart the same process. It usually takes twice for stock firmware (see [Issue#16](https://github.com/tckb/FlashForge_Marlin/issues/16) )
+
 ## Building from source
 
 **!! IMPORTANT !!**
