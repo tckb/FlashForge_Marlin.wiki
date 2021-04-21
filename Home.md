@@ -15,16 +15,124 @@ There's already a handy script which downloads and flashes to the printer automa
 Flashing:
 
 ```bash
-$ ./install_marlin.sh <machine> <version>
+$ ./install_marlin.sh <machine>  --release-version <version>
 
 ...
 
 
 # this will download and install the v0.7 firmware for dreamer nx.
 # follow the instructions pointed in the script
-$ ./install_marlin.sh dreamer_nx 0.7
-
+$ ./install_marlin.sh dreamer_nx --release-version 0.8.1
 ```
+You should see something similar -- 
+
+```bash
+[INFO]: Downloading FlashForge Marlin for dreamer_nx v0.8.1
+[INFO]: Flashing FlashForge_Marlin/BUILD/marlin_dreamer_nx_v0.8.1.bin
+Flashing firmware:  FlashForge_Marlin/BUILD/marlin_dreamer_nx_v0.8.1.bin
+***********"
+Ready to Flash Stock?:  False
+***********"
+Switch off your printer and connect to this computer via USB. When your are ready, press enter and switch on printer..
+Searching for Flashforge printers ...
+Found printer:
+
+ DEVICE ID 0315:000a on Bus 020 Address 063 =================
+ bLength                :   0x12 (18 bytes)
+ bDescriptorType        :    0x1 Device
+ bcdUSB                 :  0x200 USB 2.0
+ bDeviceClass           :    0x0 Specified at interface
+ bDeviceSubClass        :    0x0
+ bDeviceProtocol        :    0x0
+ bMaxPacketSize0        :   0x40 (64 bytes)
+ idVendor               : 0x0315
+ idProduct              : 0x000a
+ bcdDevice              :  0x200 Device 2.0
+ iManufacturer          :    0x1 Flashforge
+ iProduct               :    0x2 FlashForge Dreamer NX 3D Printer
+ iSerialNumber          :    0x3 00000000050C
+ bNumConfigurations     :    0x1
+  CONFIGURATION 1: 100 mA ==================================
+   bLength              :    0x9 (9 bytes)
+   bDescriptorType      :    0x2 Configuration
+   wTotalLength         :   0x2e (46 bytes)
+   bNumInterfaces       :    0x1
+   bConfigurationValue  :    0x1
+   iConfiguration       :    0x0
+   bmAttributes         :   0xc0 Self Powered
+   bMaxPower            :   0x32 (100 mA)
+    INTERFACE 0: Vendor Specific ===========================
+     bLength            :    0x9 (9 bytes)
+     bDescriptorType    :    0x4 Interface
+     bInterfaceNumber   :    0x0
+     bAlternateSetting  :    0x0
+     bNumEndpoints      :    0x4
+     bInterfaceClass    :   0xff Vendor Specific
+     bInterfaceSubClass :   0xff
+     bInterfaceProtocol :   0xff
+     iInterface         :    0x0
+      ENDPOINT 0x1: Bulk OUT ===============================
+       bLength          :    0x7 (7 bytes)
+       bDescriptorType  :    0x5 Endpoint
+       bEndpointAddress :    0x1 OUT
+       bmAttributes     :    0x2 Bulk
+       wMaxPacketSize   :   0x40 (64 bytes)
+       bInterval        :    0x0
+      ENDPOINT 0x81: Bulk IN ===============================
+       bLength          :    0x7 (7 bytes)
+       bDescriptorType  :    0x5 Endpoint
+       bEndpointAddress :   0x81 IN
+       bmAttributes     :    0x2 Bulk
+       wMaxPacketSize   :   0x40 (64 bytes)
+       bInterval        :    0x0
+      ENDPOINT 0x83: Bulk IN ===============================
+       bLength          :    0x7 (7 bytes)
+       bDescriptorType  :    0x5 Endpoint
+       bEndpointAddress :   0x83 IN
+       bmAttributes     :    0x2 Bulk
+       wMaxPacketSize   :   0x40 (64 bytes)
+       bInterval        :    0x0
+      ENDPOINT 0x3: Bulk OUT ===============================
+       bLength          :    0x7 (7 bytes)
+       bDescriptorType  :    0x5 Endpoint
+       bEndpointAddress :    0x3 OUT
+       bmAttributes     :    0x2 Bulk
+       wMaxPacketSize   :   0x40 (64 bytes)
+       bInterval        :    0x0
+Initiating control loop...
+Starting control loop...
+CMD M601 Received.
+Control Success.
+ok
+
+Writing firmware...
+CMD M28 Received.
+
+Writing to file: dreamerx.bin
+ok
+
+CMD M29 Received.
+
+Done saving file.
+ok
+
+Triggering firmware...
+CMD M600 Received.
+
+succeed
+ok
+
+Ending control loop...
+CMD M600 Received.
+
+succeed
+ok
+
+Flashing Completed, your printer will now reboot to the new firmware!
+```
+
+
+
 
 ### Flashing any firmware (manually)
 
