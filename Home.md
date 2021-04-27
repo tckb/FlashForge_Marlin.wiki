@@ -1,8 +1,3 @@
-## Supported Printers
-* Dreamer NX
-* Dreamer 
-* Inventor
-
 ## How to flash
 
 ### Flashing per-compiled release versions
@@ -183,6 +178,10 @@ You can add/change the machine specific configs in [./configs/](https://github.c
 
 ```
 
+## Supported Printers
+* Dreamer NX
+* Dreamer 
+* Inventor
 
 
 
