@@ -159,7 +159,7 @@ If you encounter timeouts, restart the same process. It usually takes twice for 
 
 
 ## Start and End G-code
-Once you run dreamer in Marlin firmware, you **need** to update the start and end g-code in your slicer. This is important because, some of the start gcode flashforge firmware are different and especially the motor control voltages are handled differently in Marlin and Flashforge firmware. 
+Once you run on Marlin firmware, you **need** to update the start and end g-code in your slicer. This is important because, some of the start gcode flashforge firmware are different and especially the motor control voltages are handled differently in Marlin and Flashforge firmware. 
 
 Here's a good starting point gcode I use. 
 
