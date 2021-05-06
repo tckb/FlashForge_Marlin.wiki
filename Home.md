@@ -157,13 +157,63 @@ _This option is currently supported only on macOs_
 
 If you encounter timeouts, restart the same process. It usually takes twice for stock firmware (see [Issue#16](https://github.com/tckb/FlashForge_Marlin/issues/16) )
 
-## Building from source
 
+## Start and End G-code
+Once you run dreamer in Marlin firmware, you **need** to update the start and end g-code in your slicer. This is important because, some of the start gcode flashforge firmware are different and especially the motor control voltages are handled differently in Marlin and Flashforge firmware. 
+
+Here's a good starting point gcode I use. 
+
+
+### Start G-code
+```
+; Start G-Code
+
+; Initial setup
+M140 S[first_layer_bed_temperature] ; set bed temp
+M190 S[first_layer_bed_temperature] ; wait for bed temp
+M104 S[first_layer_temperature] ; set extruder temp
+M109 S[first_layer_temperature] ; wait for extruder temp
+M107 ; Fan off
+G90 ; use absolute coordinates
+G28 ; home all, this also disables previous bed level data
+
+;Nozzle purge move
+
+G1 X-70 Y-70 Z0.3 ;Move to bottom left
+G1 X70 E20 F1500 ; Extrude across bed
+G1 Y-69.6 ; Move up 0.4
+G1 X-40 E20 F1500 ; part way back extruding
+G1 X-70 F2000 ; Drain nozzle
+G1 Z5 ; lift head
+
+; End G-Code
+```
+
+### End G-code
+```
+; Start G-Code
+
+G27 ; Park nozzle
+G1 Z140 F{travel_speed*60} ; lower bed to present
+M140 S0 ; turn off heatbed
+M104 S0 ; turn off temperature
+M107 ; turn off fan
+M84 X Y E ; disable motors
+
+M73 P0 ; reset print progress
+M117 Print Finished; 
+; End G-Code
+```
+
+
+
+## Building from source
 **!! IMPORTANT !!**
 
 _If you don't know what you are doing, do not proceed, use one of the per-compiled firmware binaries_
 
 ****!! IMPORTANT !!****
+
 
 You can add/change the machine specific configs in [./configs/](https://github.com/tckb/FlashForge_Marlin/tree/fork_main/configs) and add a `ifndef` for the related configuration in the common configuration file at [./Marlin/Marlin/Configuration(_adv).h](https://github.com/tckb/FlashForge_Marlin/tree/fork_main/Marlin/Marlin) and compile it as follows - 
 
